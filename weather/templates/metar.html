@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>METAR - {{ airport }}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .raw-box { background: #f4f4f5; padding: 1rem; border-radius: 6px; font-family: monospace; font-size: 1.1rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+        th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #e4e4e7; }
+        th { width: 40%; color: #52525b; }
+        .error { color: #dc2626; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Aviation Weather (METAR)</h1>
+
+    <!-- Search Form -->
+    <form method="get" action="{% url 'metar_home' %}">
+        <input type="text" name="airport" placeholder="Enter ICAO (e.g. CYYZ)" maxlength="4" required>
+        <button type="submit">Get Weather</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% elif metar %}
+        <h2>{{ metar.name }} ({{ metar.icao }})</h2>
+        <div class="raw-box">{{ metar.raw }}</div>
+
+        <table>
+            <tbody>
+                {% for label, value in metar.rows %}
+                <tr>
+                    <th>{{ label }}</th>
+                    <td>{{ value }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</body>
+</html>
