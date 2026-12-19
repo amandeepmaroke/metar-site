@@ -29,7 +29,9 @@ SECRET_KEY = os.getenv("SECRET_KEY", "fallback-insecure-key-for-local-dev")
 DEBUG = True
 
 ALLOWED_HOSTS = [
-     os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    host.strip()
+    for host in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if host.strip()
 ]
 
 
