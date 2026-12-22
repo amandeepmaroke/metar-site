@@ -1,8 +1,10 @@
 import requests
+from metar import Metar
 from datetime import datetime, timezone
 
 ONE_HPA = 0.0295300  # NWS conversion factor (hPa/mb to inHg)
 
+# Deprecated, but helpful for building layout
 METAR_PRETTY_DATA = {
     'icaoId': "Airport ICAO Code",
     'receiptTime': "Receipt Time (UTC)",
@@ -56,18 +58,24 @@ def fetch_metar(airport_code):
         
     altim_inhg = hpa_to_inhg(raw_metar['altim']) if 'altim' in raw_metar else None
 
-    # Build a clean list of (Label, Value) pairs for the template
-    formatted_rows = []
-    for key, value in raw_metar.items():
-        label = METAR_PRETTY_DATA.get(key, key)
-        formatted_rows.append((label, value))
+    slp_inhg = hpa_to_inhg(raw_metar['slp']) if 'slp' in raw_metar else None
 
     if altim_inhg:
-        formatted_rows.append(("Altimeter Setting (inHg)", altim_inhg))
+        raw_metar['altim'] = altim_inhg
 
-    return {
-        "icao": airport_code,
-        "raw": raw_metar.get("rawOb", ""),
-        "name": raw_metar.get("name", airport_code),
-        "rows": formatted_rows,
-    }
+    if slp_inhg:
+        raw_metar['slp'] = slp_inhg
+
+    # Use the metar library to translate the cloud layer object into 
+    # a humam readable list
+    raw = raw_metar['rawOb']
+    obs = Metar.Metar(raw)
+
+    layer_list = obs.sky_conditions().split('; ')
+    layer_list = [x.capitalize() for x in layer_list]
+
+    raw_metar['clouds'] = layer_list
+
+    
+    return raw_metar
+
