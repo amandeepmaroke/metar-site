@@ -76,6 +76,8 @@ def fetch_metar(airport_code):
 
     raw_metar['clouds'] = layer_list
 
+    raw_metar['wxString'] = obs.present_weather().capitalize()
+
     
     return raw_metar
 

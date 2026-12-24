@@ -56,7 +56,7 @@
                                 <td>Dewpoint</td>
                                 <td>{{ metar.dewp }}&deg;</td>
                             </tr>
-                        </tbody>
+                       
                     </table>
                 </p></div>
             </div>
@@ -94,7 +94,7 @@
                                 <td>Visibility</td>
                                 <td>{{ metar.visib }} SM</td>
                             </tr>
-                            {% if metar.wxString is not None %}
+                            {% if metar.wxString != "" %}
                             <tr>
                                 <td>Precipitation</td>
                                 <td>{{ metar.wxString }}</td>
