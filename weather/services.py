@@ -32,7 +32,10 @@ METAR_PRETTY_DATA = {
 }
 
 def convert_time(unix_time):
-    return datetime.fromtimestamp(unix_time, tz=timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+    return datetime.fromtimestamp(unix_time, tz=timezone.utc).strftime('%A  %B %d %Y %H:%M:%S UTC')
+
+def convert_iso_time(iso_time):
+    return datetime.fromisoformat(iso_time).strftime('%A  %B %d %Y %H:%M:%S UTC')
 
 def hpa_to_inhg(pressure):
     return round(pressure * ONE_HPA, 2)
@@ -55,7 +58,15 @@ def fetch_metar(airport_code):
     # Format timestamps and add calculated fields
     if 'obsTime' in raw_metar and isinstance(raw_metar['obsTime'], int):
         raw_metar['obsTime'] = convert_time(raw_metar['obsTime'])
-        
+
+    if 'receiptTime' in raw_metar:
+        raw_metar['receiptTime'] = convert_iso_time(raw_metar['receiptTime'])
+
+    if 'reportTime' in raw_metar:
+        raw_metar['reportTime'] = convert_iso_time(raw_metar['reportTime'])
+
+
+
     altim_inhg = hpa_to_inhg(raw_metar['altim']) if 'altim' in raw_metar else None
 
     slp_inhg = hpa_to_inhg(raw_metar['slp']) if 'slp' in raw_metar else None

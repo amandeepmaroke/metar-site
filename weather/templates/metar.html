@@ -29,113 +29,150 @@
     {% if error %}
         <p class="error">{{ error }}</p>
     {% elif metar %}
-        <h2>{{ metar.name }} ({{ metar.icaoId }})</h2>
-        <div class="raw-box">{{ metar.rawOb }}</div>
+
+    <div class="raw-box">{{ metar.rawOb }}</div>
+        
+        <div class="w3-row-padding w3-stretch">    
+            <div class="w3-col s12 m6 l4 w3-padding-large w3-center">
+                <div class="w3-card-4 w3-round-xlarge" style="overflow: hidden;">
+                    <header class="w3-container w3-blue"><h2>{{ metar.name }} ({{ metar.icaoId }})</h2></header>
+                    <div class="w3-container w3-green"><p>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Receipt Time (UTC)</td>
+                                    <td>{{ metar.receiptTime }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Observation Time</td>
+                                    <td>{{ metar.obsTime }}</td>
+                                </tr>
+                                 <tr>
+                                    <td>Report Time (UTC)</td>
+                                    <td>{{ metar.reportTime }}</td>
+                                </tr>
+                        </table>
+                    </p></div>
+                </div>
+            </div>
+        </div>
 
         
         <div class="w3-row-padding w3-stretch">
 
-            <div class="w3-col s12 m6 l2 w3-padding-large">
-                <header class="w3-container w3-blue"><h1>Flight Category</h1></header>
+            <div class="w3-col s12 m6 l2 w3-padding-large w3-center">
+                    <div class="w3-card-4 w3-round-xlarge" style="overflow: hidden;">
+                    <header class="w3-container w3-blue"><h1>Category</h1></header>
 
-                <div class="w3-container {% if metar.fltCat == 'VFR' %}w3-green{% elif metar.fltCat == 'MVFR' %}w3-yellow{% else %}w3-red{% endif %}">
-                    
-                    <p>{{ metar.fltCat }}</p></div>
+                    <div class="w3-container {% if metar.fltCat == 'VFR' %}w3-green{% elif metar.fltCat == 'MVFR' %}w3-blue{% elif metar.fltCat == 'LIFR' %}w3-purple{% else %}w3-red{% endif %}">
+                        
+                        <p>{{ metar.fltCat }}</p></div>
+                </div>
             </div>
 
-            <div class="w3-col s12 m6 l2 w3-padding-large">
-                <header class="w3-container w3-blue"><h1>Thermal</h1></header>
-                <div class="w3-container w3-green"><p>
-                    <table>
-                        <tbody>
-                            <tr>
-                                <td>Temperature</td>
-                                <td>{{ metar.temp }}&deg;</td>
-                            </tr>
-                            <tr>
-                                <td>Dewpoint</td>
-                                <td>{{ metar.dewp }}&deg;</td>
-                            </tr>
-                       
-                    </table>
-                </p></div>
+            <div class="w3-col s12 m6 l2 w3-padding-large w3-center">
+                <div class="w3-card-4 w3-round-xlarge" style="overflow: hidden;">
+                    <header class="w3-container w3-blue"><h1>Thermal</h1></header>
+                    <div class="w3-container w3-green"><p>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Temperature</td>
+                                    <td>{{ metar.temp }}&deg;</td>
+                                </tr>
+                                <tr>
+                                    <td>Dewpoint</td>
+                                    <td>{{ metar.dewp }}&deg;</td>
+                                </tr>
+                        
+                        </table>
+                    </p></div>
+                </div>
             </div>
 
-            <div class="w3-col s12 m6 l2 w3-padding-large">
-                <header class="w3-container w3-blue"><h1>Winds</h1></header>
-                <div class="w3-container w3-green"><p>
-                     <table>
-                        <tbody>
-                            <tr>
-                                <td>Windspeed</td>
-                                <td>{{ metar.wspd }} kts</td>
-                            </tr>
-                            {% if metar.wgst is not None %}
-                            <tr>
-                                <td>Wind Gusts</td>
-                                <td>{{ metar.wgst }} kts</td>
-                            </tr>
-                            {% endif %}
-                            <tr>
-                                <td>Wind Direction</td>
-                                <td>{{ metar.wdir }}&deg;</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </p></div>
+            <div class="w3-col s12 m6 l2 w3-padding-large w3-center">
+                <div class="w3-card-4 w3-round-xlarge" style="overflow: hidden;">
+                    <header class="w3-container w3-blue"><h1>Winds</h1></header>
+                    <div class="w3-container w3-green"><p>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Windspeed</td>
+                                    <td>{{ metar.wspd }} kts</td>
+                                </tr>
+                                {% if metar.wgst is not None %}
+                                <tr>
+                                    <td>Wind Gusts</td>
+                                    <td>{{ metar.wgst }} kts</td>
+                                </tr>
+                                {% endif %}
+                                <tr>
+                                    <td>Wind Direction</td>
+                                    <td>{{ metar.wdir }}&deg;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </p></div>
+                </div>
             </div>
 
-            <div class="w3-col s12 m6 l2 w3-padding-large">
-                <header class="w3-container w3-blue"><h1>Sky Conditions</h1></header>
-                <div class="w3-container w3-green"><p>
-                    <table>
-                        <tbody>
-                            <tr>
-                                <td>Visibility</td>
-                                <td>{{ metar.visib }} SM</td>
-                            </tr>
-                            {% if metar.wxString != "" %}
-                            <tr>
-                                <td>Precipitation</td>
-                                <td>{{ metar.wxString }}</td>
-                            </tr>
-                            {% endif %}
-                        </tbody>
-                    </table>
-                </p></div>
+            <div class="w3-col s12 m6 l2 w3-padding-large w3-center">
+                <div class="w3-card-4 w3-round-xlarge" style="overflow: hidden;">
+                <header class="w3-container w3-blue"><h1>Sky</h1></header>
+                    <div class="w3-container w3-green"><p>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Visibility</td>
+                                    <td>{{ metar.visib }} SM</td>
+                                </tr>
+                                {% if metar.wxString != "" %}
+                                <tr>
+                                    <td>Precipitation</td>
+                                    <td>{{ metar.wxString }}</td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </p></div>
+                </div>
             </div>
 
-            <div class="w3-col s12 m6 l2 w3-padding-large">
-                <header class="w3-container w3-blue"><h1>Cloud Layers</h1></header>
-                <div class="w3-container w3-green"><p>
-                    <table>
-                        <tbody>
-                            <ul style="list-style-type: none; padding: 0; margin: 0;">
-                                {% for item in metar.clouds %}
-                                    <li>{{ item }}</li>
-                                {% endfor %}
-                            </ul>
-                        </tbody>
-                    </table>
-                </p></div>
+            <div class="w3-col s12 m6 l2 w3-padding-large w3-center">
+                <div class="w3-card-4 w3-round-xlarge" style="overflow: hidden;">
+                    <header class="w3-container w3-blue"><h1>Clouds</h1></header>
+                    <div class="w3-container w3-green"><p>
+                        <table>
+                            <tbody>
+                                <ul style="list-style-type: none; padding: 0; margin: 0;">
+                                    {% for item in metar.clouds %}
+                                        <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </tbody>
+                        </table>
+                    </p></div>
+                </div>
             </div>
 
-            <div class="w3-col s12 m6 l2 w3-padding-large">
-                <header class="w3-container w3-blue"><h1>Pressure</h1></header>
-                <div class="w3-container w3-green"><p>
-                    <table>
-                        <tbody>
-                            <tr>
-                                <td>Altimeter Setting</td>
-                                <td>{{ metar.altim|floatformat:2 }} inHg</td>
-                            </tr>
-                            <tr>
-                                <td>Sea Level Pressure</td>
-                                <td>{{ metar.slp|floatformat:2 }} inHg</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </p></div>
+            <div class="w3-col s12 m6 l2 w3-padding-large w3-center">
+                <div class="w3-card-4 w3-round-xlarge" style="overflow: hidden;">
+                    <header class="w3-container w3-blue"><h1>Pressure</h1></header>
+                    <div class="w3-container w3-green"><p>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>Altimeter Setting</td>
+                                    <td>{{ metar.altim|floatformat:2 }} inHg</td>
+                                </tr>
+                                <tr>
+                                    <td>Sea Level Pressure</td>
+                                    <td>{{ metar.slp|floatformat:2 }} inHg</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </p></div>
+                </div>
             </div>
     {% endif %}
 </body>
